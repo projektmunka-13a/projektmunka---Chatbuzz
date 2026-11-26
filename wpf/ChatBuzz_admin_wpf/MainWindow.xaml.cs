@@ -2,6 +2,7 @@
 using ChatBuzz_admin_wpf.DTOs;
 using MySql.Data.MySqlClient;
 using Newtonsoft.Json;
+using Org.BouncyCastle.Bcpg;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -10,6 +11,7 @@ using System.Net.Http;
 using System.Runtime.Remoting.Contexts;
 using System.Runtime.Remoting.Messaging;
 using System.Security.Cryptography.X509Certificates;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -41,10 +43,41 @@ namespace ChatBuzz_admin_wpf
         public MainWindow()
         {
             InitializeComponent();
-            usersreadload();
+            Loadstatus();
         }
 
-        private  async void usersreadload() 
+        private async void Loadstatus() //done
+        {
+            usersreadload();
+            status.Content = await fulluserslistload();
+        }
+        private async Task<string> fulluserslistload() //done
+        {
+            try
+            {
+                string url = "api/Users/Getall";
+
+                var res = await ApiClient.Http.GetAsync(url);
+                string body = await res.Content.ReadAsStringAsync();
+
+                if (!res.IsSuccessStatusCode)
+                {
+                    return "Hiba";
+                }
+                var fullus = JsonConvert.DeserializeObject<List<users>>(body);
+                return "Sikeres";
+            }
+            catch (HttpRequestException)
+            {
+                return "Api nem elérhető";
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
+        }
+
+        private  async void usersreadload()  //done
         {
             try
             {
@@ -72,7 +105,7 @@ namespace ChatBuzz_admin_wpf
             }
         }
 
-        private async void seeUserdatabuttonclick(object sender, RoutedEventArgs e)
+        private async void seeUserdatabuttonclick(object sender, RoutedEventArgs e) //done
         {
             if (!(usersdatagrid.SelectedItem is usersTodatagrid selected))
             {
@@ -111,10 +144,16 @@ namespace ChatBuzz_admin_wpf
             }
         }
 
-        private void usersdatagrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void usersdatagrid_SelectionChanged(object sender, SelectionChangedEventArgs e) //done
         {
             if(usersdatagrid.SelectedItem is usersTodatagrid selectedUser)
             {
+                userdatabutton.IsEnabled = true;
+                banuserbutton.IsEnabled = true;
+                unbanuserbutton.IsEnabled = true;
+                deleteuserbutton.IsEnabled = true;
+                showdatabutton.IsEnabled = true;
+
                 var user = fulluserslist.FirstOrDefault(u => u.id == selectedUser.Id);
                 usersdatagridselecteditem = user;
                 if (user != null)
@@ -137,26 +176,58 @@ namespace ChatBuzz_admin_wpf
 
                 }
             }
-        }
-
-        private void banuserbuttonclick(object sender, RoutedEventArgs e)
-        {
-            var selectedindex = usersdatagrid.SelectedIndex;
-            MessageBoxResult result = MessageBox.Show("Are you sure you want to BAN this user?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (result == MessageBoxResult.Yes)
+            else //hibakezeleshez
             {
-                conn.Open();
-                var command = new MySqlCommand("UPDATE users SET is_banned = 1 WHERE id = @id", conn);
-                command.Parameters.AddWithValue("@id", usersdatagridselecteditem.id);
-                command.ExecuteNonQuery();
-                conn.Close();
-                usersreadload();
-                usersdatagrid.Items.Refresh();
-                usersdatagrid.SelectedIndex = selectedindex;
+                userdatabutton.IsEnabled = false;
+                banuserbutton.IsEnabled = false;
+                unbanuserbutton.IsEnabled = false;
+                deleteuserbutton.IsEnabled = false;
+                showdatabutton.IsEnabled = false;
             }
         }
 
-        private void unbanuserbuttonclick(object sender, RoutedEventArgs e)
+        private async void banuserbuttonclick(object sender, RoutedEventArgs e) // in progress ??
+        {
+            if(usersdatagrid.SelectedItem is usersTodatagrid selectedu)
+            {
+                MessageBoxResult result = MessageBox.Show("Are you sure you want to BAN this user?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (result == MessageBoxResult.Yes)
+                {
+                    try
+                    {
+                        var res = await ApiClient.Http.PutAsync(
+                            $"api/Users/Ban/{selectedu.Id}",
+                            null
+                        );
+
+                        string body = await res.Content.ReadAsStringAsync();
+
+                        if (res.IsSuccessStatusCode)
+                        {
+                            MessageBox.Show(body, "Success",
+                                MessageBoxButton.OK, MessageBoxImage.Information);
+
+                            // Adatok frissítése
+                            usersreadload();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Error: " + body);
+                        }
+                    }
+                    catch (HttpRequestException)
+                    {
+                        MessageBox.Show("API nem elérhető!");
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message);
+                    }
+                }
+            }
+         }
+
+        private void unbanuserbuttonclick(object sender, RoutedEventArgs e) // in progress
         {
             var selectedindex = usersdatagrid.SelectedIndex;
             MessageBoxResult result = MessageBox.Show("Are you sure you want to UNBAN this user?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
@@ -173,7 +244,7 @@ namespace ChatBuzz_admin_wpf
             }
         }
 
-        private void deleteuserbuttonclick(object sender, RoutedEventArgs e)
+        private void deleteuserbuttonclick(object sender, RoutedEventArgs e)// in progress
         {
             MessageBoxResult result = MessageBox.Show("Are you sure you want to DELETE this user?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (result == MessageBoxResult.Yes)
@@ -188,7 +259,7 @@ namespace ChatBuzz_admin_wpf
             }
         }
 
-        private void showusersactivitybuttonclick(object sender, RoutedEventArgs e)
+        private void showusersactivitybuttonclick(object sender, RoutedEventArgs e)// in progress
         {
         
             if (usersdatagridselecteditem == null)
@@ -213,7 +284,7 @@ namespace ChatBuzz_admin_wpf
         
 
 
-        public List<posts> LoadPosts()
+        public List<posts> LoadPosts()// in progress
         {
             var result = new List<posts>();
             var byId = new Dictionary<int, posts>();
@@ -290,7 +361,7 @@ namespace ChatBuzz_admin_wpf
             return result;
         }
 
-        public List<comments> LoadComments(int userId)
+        public List<comments> LoadComments(int userId) // in progress
         {
             var personscomments = new List<comments>();
 

@@ -21,6 +21,8 @@
                     <RowDefinition Height="1*"/>
                 </Grid.RowDefinitions>
                 <Label Content="Users" Margin="0,20,0,0" HorizontalAlignment="Center" Grid.Row="0"/>
+                <Label x:Name="status" Grid.Row="0"/>
+                
                 <DataGrid x:Name="usersdatagrid"
                 MaxHeight="600" MinHeight="600" Margin="15" Grid.Row="1" IsReadOnly="True" 
                 SelectionChanged="usersdatagrid_SelectionChanged" SelectionMode="Single" AutoGenerateColumns="False">
@@ -33,7 +35,7 @@
                     </DataGrid.Columns>
                 </DataGrid>
                 <WrapPanel HorizontalAlignment="Center" Grid.Row="2">
-                    <Button x:Name="userdatabutton" Margin="5" Width="150" FontSize="20"  Content="User data" Click="seeUserdatabuttonclick" />
+                    <Button x:Name="userdatabutton" Margin="5" Width="150" FontSize="20"  Content="User data" Click="seeUserdatabuttonclick"  />
                     <Button x:Name="banuserbutton" Margin="5" Width="150" FontSize="20"  Content="Ban user" Click="banuserbuttonclick"/>
                     <Button x:Name="unbanuserbutton" Margin="5" Width="150" FontSize="20"  Content="Unban user" Click="unbanuserbuttonclick"/>
                     <Button x:Name="deleteuserbutton" Margin="5" Width="150" FontSize="20"  Content="Delete user" Background="Red" FontWeight="Bold" Click="deleteuserbuttonclick"/>
@@ -52,7 +54,7 @@
                     <DataGrid x:Name="friendsdatagrid" MaxHeight="250" MinHeight="250" IsReadOnly="True"/>
                     <WrapPanel HorizontalAlignment="Center">
                         <Button Width="150" Margin="10" FontSize="20"  Content="See friend"/>
-                        <Button Width="150" Margin="10" FontSize="12" Background="Red" FontWeight="Bold" Content="Delete friend from list"/>
+                        <Button Width="150" Margin="10" FontSize="12" Background="Red" FontWeight="Bold" Content="Delete friendship"/>
                     </WrapPanel>
                 </StackPanel>
                 <StackPanel Grid.Row="1">
@@ -85,7 +87,7 @@
             </DataGrid>
             <WrapPanel HorizontalAlignment="Center">
                 <Button Width="150" Margin="10" FontSize="20"  Content="See comment"/>
-                <Button Width="150" Margin="10" FontSize="20" Background="Red" FontWeight="Bold" Content="Delete comment"/>
+                <Button Width="150" Margin="10" FontSize="18" Background="Red" FontWeight="Bold" Content="Delete comment"/>
             </WrapPanel>
         </StackPanel>
     </Grid>

@@ -18,7 +18,7 @@ namespace ChatBuzz_admin_wpf
             LoadUserData();
         }
 
-        private void LoadUserData()
+        private void LoadUserData() // done
         {
             var shownuser = shownuserprivate;
 
@@ -45,7 +45,7 @@ namespace ChatBuzz_admin_wpf
             isadminbutton.Background = shownuser.IsAdmin ? Brushes.Blue : Brushes.LightGray;
         }
 
-        private async void banunbanbutton(object sender, RoutedEventArgs e)
+        private async void banunbanbutton(object sender, RoutedEventArgs e) //done
         {
             bool newState = !shownuserprivate.IsBanned;
             string question = newState
