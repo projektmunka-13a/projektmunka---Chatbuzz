@@ -32,7 +32,7 @@ namespace vizsgaremek_backend.Controllers
                 {
                     Username = adat.Username,
                     Email = adat.Email,
-                    PasswordHash = BCrypt.Net.BCrypt.EnhancedHashPassword(adat.Password,13)
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(adat.Password, 13)
                 };
 
                 await _context.Users.AddAsync(ujUser);

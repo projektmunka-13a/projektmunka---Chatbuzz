@@ -1,12 +1,275 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\nagyl\\Documents\\GitHub\\projektmunka---Chatbuzz\\backend\\",
-  "Documents": [],
+  "WorkspaceRootPath": "X:\\szakdolgozat\\projekt\\backend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\controllers\\notificationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\controllers\\notificationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\dtos\\notificationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\dtos\\notificationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\controllers\\messagescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\controllers\\messagescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\dtos\\conversationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\dtos\\conversationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\dtos\\messageinputdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\dtos\\messageinputdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\dtos\\messagedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\dtos\\messagedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\controllers\\friendshipscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\controllers\\friendshipscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\dtos\\friendshipstatusdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\dtos\\friendshipstatusdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\dtos\\friendshipinputdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\dtos\\friendshipinputdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\dtos\\frienddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\dtos\\frienddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\controllers\\postscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\controllers\\postscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\dtos\\postdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\dtos\\postdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|x:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MessagesController.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\MessagesController.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\MessagesController.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\MessagesController.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\Controllers\\MessagesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:33:34.336Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ConversationDTO.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\ConversationDTO.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\ConversationDTO.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\ConversationDTO.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\DTOs\\ConversationDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:33:05.553Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MessageInputDTO.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\MessageInputDTO.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\MessageInputDTO.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\MessageInputDTO.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\DTOs\\MessageInputDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:32:46.441Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MessageDTO.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\MessageDTO.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\MessageDTO.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\MessageDTO.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\DTOs\\MessageDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:32:23.548Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "FriendshipsController.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\FriendshipsController.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\FriendshipsController.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\FriendshipsController.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\Controllers\\FriendshipsController.cs",
+              "ViewState": "AgIAAMAAAAAAAAAAAAAywNIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:31:26.413Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\AuthController.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAgwDAAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:25:41.224Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NotificationsController.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\NotificationsController.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\NotificationsController.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\NotificationsController.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\Controllers\\NotificationsController.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAgwA8AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:34:37.383Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "FriendshipStatusDTO.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\FriendshipStatusDTO.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\FriendshipStatusDTO.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\FriendshipStatusDTO.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\DTOs\\FriendshipStatusDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:31:03.129Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "NotificationDTO.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\NotificationDTO.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\NotificationDTO.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\NotificationDTO.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\DTOs\\NotificationDTO.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAxwA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:34:14.868Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "FriendshipInputDTO.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\FriendshipInputDTO.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\FriendshipInputDTO.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\FriendshipInputDTO.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\DTOs\\FriendshipInputDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:30:24.034Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\AdminController.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAqwDcAAABjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:28:28.377Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "FriendDTO.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\FriendDTO.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\FriendDTO.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\FriendDTO.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\DTOs\\FriendDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:28:13.013Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "PostsController.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\PostsController.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\PostsController.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\PostsController.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\Controllers\\PostsController.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAgwCwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:27:26.619Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "PostDTO.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\PostDTO.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\PostDTO.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\DTOs\\PostDTO.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\DTOs\\PostDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:27:07.491Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\UserController.cs",
+              "ToolTip": "X:\\szakdolgozat\\projekt\\backend\\vizsgaremek_backend\\Controllers\\UserController.cs",
+              "RelativeToolTip": "vizsgaremek_backend\\Controllers\\UserController.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAowEMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T13:26:48.724Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

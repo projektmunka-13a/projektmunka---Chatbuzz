@@ -59,11 +59,6 @@ namespace vizsgaremek_backend.Controllers
                     CreatedAt = u.CreatedAt
                 }).ToListAsync();
 
-                if (!talalat.Any())
-                {
-                    return NotFound("Nem található felhasználó");
-                }
-
                 return Ok(talalat);
             }
             catch (Exception ex)

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("vizsgaremek_backend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2e2814e62727b9ba51a47c138520ce635d032928")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("vizsgaremek_backend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("vizsgaremek_backend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

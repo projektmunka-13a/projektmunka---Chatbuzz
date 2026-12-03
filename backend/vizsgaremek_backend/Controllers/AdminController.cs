@@ -48,15 +48,16 @@ namespace vizsgaremek_backend.Controllers
                     return NotFound("Hiányzó felhasználó");
                 }
                 var friends = await _context.Friendships.Include(f => f.Requester).Include(f => f.Addressee)
-                    .Where(f => f.Status == "accepted" && (f.RequesterId == userId || f.AddresseeId == userId))
-                    .Select(f => new FriendDTO
-                    {
-                        FriendshipId = f.Id,
-                        UserId = f.RequesterId == userId ? f.AddresseeId : f.RequesterId,
-                        Username = f.RequesterId == userId ? f.Addressee.Username : f.Requester.Username,
-                        Email = f.RequesterId == userId ? f.Addressee.Email : f.Requester.Email,
-                        CreatedAt = f.CreatedAt
-                    }).ToListAsync();
+              .Where(f => f.Status == "accepted" && (f.RequesterId == userId || f.AddresseeId == userId))
+              .Select(f => new FriendDTO
+              {
+                  FriendshipId = f.Id,
+                  UserId = f.RequesterId == userId ? f.AddresseeId : f.RequesterId,
+                  Username = f.RequesterId == userId ? f.Addressee.Username : f.Requester.Username,
+                  Email = f.RequesterId == userId ? f.Addressee.Email : f.Requester.Email,
+                  ProfilePic = f.RequesterId == userId ? f.Addressee.ProfilePic : f.Requester.ProfilePic,
+                  CreatedAt = f.CreatedAt
+              }).ToListAsync();
 
                 var posts = await _context.Posts.Include(p => p.User).Where(p => p.UserId == userId).Select(p => new PostDTO
                 {

@@ -18,7 +18,7 @@ namespace vizsgaremek_backend.Controllers
         }
 
         [HttpGet("GetAll")]
-        public async Task<IActionResult> GetAllAsync()
+        public async Task<IActionResult> GetAllAsync(int? userId)
         {
             try
             {
@@ -32,7 +32,8 @@ namespace vizsgaremek_backend.Controllers
                     ImageUrl = p.ImageUrl,
                     CreatedAt = p.CreatedAt,
                     LikeCount = p.PostLikes.Count(),
-                    CommentCount = p.Comments.Count()
+                    CommentCount = p.Comments.Count(),
+                    LikedByMe = p.PostLikes.Any(l => l.UserId == userId)
                 }).ToListAsync();
 
                 return Ok(result);
