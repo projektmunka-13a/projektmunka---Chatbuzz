@@ -23,6 +23,15 @@ const PATHS = {
     </>
   ),
   heart: <path d="M12 20.5s-8-4.7-8-10.2A4.6 4.6 0 0 1 12 7.6a4.6 4.6 0 0 1 8 2.7c0 5.5-8 10.2-8 10.2z" />,
+  image: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="9" cy="9" r="1.5" />
+      <path d="m21 15-5-5L5 21" />
+    </>
+  ),
+  close: <path d="M18 6 6 18M6 6l12 12" />,
+  chevron: <path d="m6 9 6 6 6-6" />,
   logout: (
     <>
       <path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4" />

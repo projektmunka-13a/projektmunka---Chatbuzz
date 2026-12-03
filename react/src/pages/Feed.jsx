@@ -1,41 +1,67 @@
 // A hírfolyam: középen posztok, jobb oldalt ajánlott felhasználók.
 // A menüt az AppLayout adja. Minden adat a backendből jön.
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { api } from "../Api";
 import AppLayout from "../components/AppLayout";
 import Avatar from "../components/Avatar";
+import Icon from "../components/Icon";
+import MediaView from "../components/MediaView";
 import Post from "../components/Post";
 import usePosts from "../hooks/usePosts";
 import useUsers from "../hooks/useUsers";
 import { SECTION } from "../sections";
+import { prepareMedia } from "../utils/media";
 
 const PROFILE_AVATAR_SIZE = 48;
 const SUGGESTION_AVATAR_SIZE = 36;
 const SUGGESTION_COUNT = 4;
+const PREVIEW_MAX_HEIGHT = "20rem";
+const REMOVE_ICON_SIZE = 16;
 
 // ---------- Új poszt ----------
 
 // Az onPublish hibát dob, ha a közzététel nem sikerült; a hibaüzenet az űrlap alatt jelenik meg.
+// A poszthoz szöveg, kép vagy videó (vagy ezek együtt) tartozhat.
 function Composer({ user, onPublish }) {
   const [content, setContent] = useState("");
+  const [media, setMedia] = useState("");
   const [error, setError] = useState("");
-  const [isPublishing, setIsPublishing] = useState(false);
-  const canPublish = content.trim() !== "" && !isPublishing;
+  const [isBusy, setIsBusy] = useState(false); // fájl feldolgozása vagy közzététel folyamatban
+  const fileInputRef = useRef(null);
+  const canPublish = (content.trim() !== "" || media !== "") && !isBusy;
+
+  async function handleFileChange(event) {
+    const file = event.target.files[0];
+    event.target.value = ""; // ugyanaz a fájl újra kiválasztható legyen
+    if (!file) return;
+
+    setError("");
+    setIsBusy(true);
+
+    try {
+      setMedia(await prepareMedia(file));
+    } catch (fileError) {
+      setError(fileError.message);
+    } finally {
+      setIsBusy(false);
+    }
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
     if (!canPublish) return;
 
     setError("");
-    setIsPublishing(true);
+    setIsBusy(true);
 
     try {
-      await onPublish(content.trim());
+      await onPublish(content.trim(), media);
       setContent("");
+      setMedia("");
     } catch (publishError) {
       setError(publishError.message);
     } finally {
-      setIsPublishing(false);
+      setIsBusy(false);
     }
   }
 
@@ -52,10 +78,42 @@ function Composer({ user, onPublish }) {
             value={content}
             onChange={(event) => setContent(event.target.value)}
           />
+
+          {media && (
+            <div className="position-relative mt-2">
+              <MediaView url={media} className="w-100 rounded-3" style={{ maxHeight: PREVIEW_MAX_HEIGHT }} />
+              <button
+                type="button"
+                className="btn btn-dark btn-sm rounded-circle position-absolute top-0 end-0 m-2 p-1 d-flex"
+                aria-label="Csatolt fájl eltávolítása"
+                onClick={() => setMedia("")}
+              >
+                <Icon name="close" size={REMOVE_ICON_SIZE} />
+              </button>
+            </div>
+          )}
+
           {error && <div className="text-danger small mt-2">{error}</div>}
-          <div className="text-end mt-2">
+
+          <div className="d-flex justify-content-between align-items-center mt-2">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*,video/*"
+              className="d-none"
+              onChange={handleFileChange}
+            />
+            <button
+              type="button"
+              className="btn btn-link text-body-secondary p-1"
+              aria-label="Kép vagy videó csatolása"
+              disabled={isBusy}
+              onClick={() => fileInputRef.current.click()}
+            >
+              <Icon name="image" />
+            </button>
             <button className="btn btn-primary rounded-pill px-4 fw-bold" disabled={!canPublish}>
-              {isPublishing ? "Egy pillanat…" : "Közzététel"}
+              {isBusy ? "Egy pillanat…" : "Közzététel"}
             </button>
           </div>
         </div>
@@ -154,8 +212,8 @@ export default function Feed({ user, onNavigate, onLogout }) {
   const { data: posts, isLoading, error, reload } = usePosts();
 
   // Közzététel után újratöltjük a listát, így a szerver adatait látjuk (azonosító, időpont).
-  async function publishPost(content) {
-    await api.createPost(user.id, content);
+  async function publishPost(content, mediaUrl) {
+    await api.createPost(user.id, content, mediaUrl);
     reload();
   }
 

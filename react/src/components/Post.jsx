@@ -4,9 +4,11 @@ import { api } from "../Api";
 import timeAgo from "../utils/timeAgo";
 import Avatar from "./Avatar";
 import CommentSection from "./CommentSection";
+import ExpandableText from "./ExpandableText";
 import Icon from "./Icon";
+import MediaView from "./MediaView";
 
-const IMAGE_MAX_HEIGHT = "30rem";
+const MEDIA_MAX_HEIGHT = "30rem";
 const ACTION_ICON_SIZE = 22;
 const TEXT_STYLE = { whiteSpace: "pre-wrap", overflowWrap: "anywhere" }; // sortörés marad, hosszú szó nem lóg ki
 
@@ -84,18 +86,9 @@ export default function Post({ post, currentUserId }) {
       <div className="card-body">
         <PostHeader post={post} />
 
-        {post.content && (
-          <p className="mb-3" style={TEXT_STYLE}>
-            {post.content}
-          </p>
-        )}
+        {post.content && <ExpandableText text={post.content} className="mb-3" style={TEXT_STYLE} />}
         {post.imageUrl && (
-          <img
-            src={post.imageUrl}
-            alt=""
-            className="w-100 rounded-3 object-fit-cover mb-3"
-            style={{ maxHeight: IMAGE_MAX_HEIGHT }}
-          />
+          <MediaView url={post.imageUrl} className="w-100 rounded-3 mb-3" style={{ maxHeight: MEDIA_MAX_HEIGHT }} />
         )}
 
         <footer className="d-flex gap-3 pt-3 border-top">

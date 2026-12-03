@@ -3,6 +3,7 @@ import ComingSoon from "./pages/ComingSoon";
 import Feed from "./pages/Feed";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Search from "./pages/Search";
 import { SECTION } from "./sections";
 import { clearUser, loadUser, saveUser } from "./Session";
 
@@ -37,11 +38,9 @@ export default function App() {
   if (page === PAGE.APP) {
     const navigation = { onNavigate: setSection, onLogout: handleLogout };
 
-    return section === SECTION.HOME ? (
-      <Feed user={user} {...navigation} />
-    ) : (
-      <ComingSoon section={section} {...navigation} />
-    );
+    if (section === SECTION.HOME) return <Feed user={user} {...navigation} />;
+    if (section === SECTION.SEARCH) return <Search {...navigation} />;
+    return <ComingSoon section={section} {...navigation} />;
   }
 
   if (page === PAGE.REGISTER) {

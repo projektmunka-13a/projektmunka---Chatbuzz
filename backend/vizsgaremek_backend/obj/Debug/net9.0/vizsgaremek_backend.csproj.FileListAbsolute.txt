@@ -126,7 +126,6 @@ C:\Users\nagyl\Documents\GitHub\projektmunka---Chatbuzz\backend\vizsgaremek_back
 C:\Users\nagyl\Documents\GitHub\projektmunka---Chatbuzz\backend\vizsgaremek_backend\obj\Debug\net9.0\staticwebassets.build.json.cache
 C:\Users\nagyl\Documents\GitHub\projektmunka---Chatbuzz\backend\vizsgaremek_backend\obj\Debug\net9.0\staticwebassets.development.json
 C:\Users\nagyl\Documents\GitHub\projektmunka---Chatbuzz\backend\vizsgaremek_backend\obj\Debug\net9.0\staticwebassets.build.endpoints.json
-C:\Users\nagyl\Documents\GitHub\projektmunka---Chatbuzz\backend\vizsgaremek_backend\obj\Debug\net9.0\swae.build.ex.cache
 C:\Users\nagyl\Documents\GitHub\projektmunka---Chatbuzz\backend\vizsgaremek_backend\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
 C:\Users\nagyl\Documents\GitHub\projektmunka---Chatbuzz\backend\vizsgaremek_backend\obj\Debug\net9.0\vizsgare.FEDE8C5C.Up2Date
 C:\Users\nagyl\Documents\GitHub\projektmunka---Chatbuzz\backend\vizsgaremek_backend\obj\Debug\net9.0\vizsgaremek_backend.dll

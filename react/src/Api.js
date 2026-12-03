@@ -43,8 +43,9 @@ export const api = {
   register: (username, email, password) => postJson("/Auth/Register", { username, email, password }),
 
   // Posztok. A PostInputDTO.ImageUrl nem nullázható, ezért kép nélkül is üres szöveget küldünk.
+  // A mediaUrl a kép vagy videó (lásd utils/media.js).
   getPosts: () => request("/Posts/GetAll"),
-  createPost: (userId, content) => postJson("/Posts/Post", { userId, content, imageUrl: "" }),
+  createPost: (userId, content, mediaUrl = "") => postJson("/Posts/Post", { userId, content, imageUrl: mediaUrl }),
 
   // Kedvelések
   likePost: (postId, userId) => postJson("/Likes/Post", { postId, userId }),
