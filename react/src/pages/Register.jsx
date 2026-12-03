@@ -1,77 +1,64 @@
-// =====================================================================
-// Register.jsx – a regisztráció oldal (egyelőre csak kinézet).
-// Kötelező: e-mail-cím, felhasználónév, jelszó.
-// =====================================================================
 import { useState } from "react";
-import AuthLayout from "../components/AuthLayout"; // közös keret
- 
-// Egyszerű e-mail ellenőrzés: nincs szóköz, van @ és egy pont utána (pl. a@b.hu).
-const EMAIL_RE = /^\S+@\S+\.\S+$/;
- 
-// onShowLogin: az App-tól kapott függvény, ami visszavált a bejelentkezésre.
-export default function Register({ onShowLogin }) {
-  // A három beírt adat állapota:
+import { api } from "../Api";
+import AuthLayout, { AuthForm, AuthFormActions, FormField } from "../components/AuthLayout";
+
+const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
+
+// Regisztráció: e-mail-cím, felhasználónév és jelszó kötelező.
+export default function Register({ onShowLogin, onRegistered }) {
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
- 
-  // A gomb akkor aktív, ha az e-mail formátuma helyes ÉS a másik két mező nem üres.
-  const ready = EMAIL_RE.test(email.trim()) && username.trim() !== "" && password !== "";
- 
-  // Az űrlap elküldésekor fut le.
-  function handleSubmit(e) {
-    e.preventDefault(); // ne töltse újra az oldalt a böngésző
-    // Később ide jön az összekötés: api.register(username, email, password)
+  const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const canSubmit =
+    EMAIL_PATTERN.test(email.trim()) && username.trim() !== "" && password !== "" && !isSubmitting;
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setError("");
+    setIsSubmitting(true);
+
+    try {
+      await api.register(username.trim(), email.trim(), password);
+      onRegistered();
+    } catch (registerError) {
+      setError(registerError.message);
+      setIsSubmitting(false);
+    }
   }
- 
+
   return (
     <AuthLayout>
-      <form className="login-form" onSubmit={handleSubmit}>
-        <h2>Fiók létrehozása a ChatBuzzon</h2>
- 
-        {/* E-mail mező: type="email" miatt a mobil billentyűzet is e-mailre állítja magát. */}
-        <input
+      <AuthForm title="Fiók létrehozása a ChatBuzzon" error={error} onSubmit={handleSubmit}>
+        <FormField
           type="email"
           placeholder="E-mail-cím"
-          aria-label="E-mail-cím"
           autoComplete="email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={setEmail}
         />
- 
-        {/* Felhasználónév mező */}
-        <input
-          type="text"
+        <FormField
           placeholder="Felhasználónév"
-          aria-label="Felhasználónév"
           autoComplete="username"
           value={username}
-          onChange={(e) => setUsername(e.target.value)}
+          onChange={setUsername}
         />
- 
-        {/* Jelszó mező. A "new-password" azt jelzi a böngészőnek, hogy ÚJ jelszót adunk meg
-            (felajánlhat erős jelszót, és nem a régit tölti ki). */}
-        <input
+        <FormField
           type="password"
           placeholder="Jelszó"
-          aria-label="Jelszó"
           autoComplete="new-password"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          onChange={setPassword}
         />
- 
-        {/* Fő gomb: addig tiltott, amíg az adatok nem teljesek és helyesek */}
-        <button type="submit" className="btn btn-primary" disabled={!ready}>
-          Fiók létrehozása
-        </button>
- 
-        <div className="divider"><span>vagy</span></div>
- 
-        {/* Visszavált a bejelentkezésre */}
-        <button type="button" className="btn btn-outline" onClick={onShowLogin}>
-          Van már fiókom, bejelentkezem
-        </button>
-      </form>
+        <AuthFormActions
+          submitLabel={isSubmitting ? "Egy pillanat…" : "Fiók létrehozása"}
+          canSubmit={canSubmit}
+          switchLabel="Van már fiókom, bejelentkezem"
+          onSwitch={onShowLogin}
+        />
+      </AuthForm>
     </AuthLayout>
   );
 }

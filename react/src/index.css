@@ -1,12 +1,86 @@
-/* =====================================================================
-   index.css – a teljes oldalra vonatkozó (globális) stílus.
-   A Vite sablon alapból sok mindent beállít (középre igazítás, keretek),
-   ami elrontaná az elrendezést, ezért csak ennyi marad.
-   ===================================================================== */
- 
-/* A böngésző alapból 8 pixel margót tesz a body köré, ezt kikapcsoljuk,
-   hogy a sötét háttér a teljes ablakot kitöltse. */
-body {
-  margin: 0;
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap");
+
+/* A ChatBuzz színtémája a Bootstrap fölött: a Bootstrap saját változóit
+   írjuk át, így minden elem egyszerre kapja az új színeket. */
+
+:root {
+  --cb-accent: #6657f0;
+  --cb-accent-rgb: 102, 87, 240;
+  --cb-accent-hover: #7769f5;
+  --cb-accent-active: #5648d6;
+  --cb-accent-soft: #a99bff;
+  --cb-accent-soft-rgb: 169, 155, 255;
+  --cb-accent-soft-hover: #c3baff;
+  --cb-accent-soft-hover-rgb: 195, 186, 255;
 }
- 
+
+[data-bs-theme="dark"] {
+  --bs-body-font-family: "Bricolage Grotesque", system-ui, sans-serif;
+
+  --bs-body-bg: #0f1320;
+  --bs-body-bg-rgb: 15, 19, 32;
+  --bs-body-color: #eceef7;
+  --bs-body-color-rgb: 236, 238, 247;
+  --bs-tertiary-bg: #161b2e;         /* kártyák háttere */
+  --bs-tertiary-bg-rgb: 22, 27, 46;
+  --bs-border-color: #262d47;
+  --bs-secondary-color: #8c94ae;     /* halvány szöveg */
+  --bs-secondary-color-rgb: 140, 148, 174;
+
+  --bs-primary: var(--cb-accent);
+  --bs-primary-rgb: var(--cb-accent-rgb);
+  --bs-primary-text-emphasis: var(--cb-accent-soft);
+  --bs-link-color: var(--cb-accent-soft);
+  --bs-link-color-rgb: var(--cb-accent-soft-rgb);
+  --bs-link-hover-color: var(--cb-accent-soft-hover);
+  --bs-link-hover-color-rgb: var(--cb-accent-soft-hover-rgb);
+}
+
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--cb-accent);
+  --bs-btn-border-color: var(--cb-accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--cb-accent-hover);
+  --bs-btn-hover-border-color: var(--cb-accent-hover);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--cb-accent-active);
+  --bs-btn-active-border-color: var(--cb-accent-active);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--cb-accent);
+  --bs-btn-disabled-border-color: var(--cb-accent);
+  --bs-btn-focus-shadow-rgb: var(--cb-accent-rgb);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--cb-accent-soft);
+  --bs-btn-border-color: var(--cb-accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--cb-accent);
+  --bs-btn-hover-border-color: var(--cb-accent);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--cb-accent-active);
+  --bs-btn-active-border-color: var(--cb-accent-active);
+  --bs-btn-disabled-color: var(--cb-accent-soft);
+  --bs-btn-disabled-border-color: var(--cb-accent);
+  --bs-btn-focus-shadow-rgb: var(--cb-accent-rgb);
+}
+
+.form-control:focus {
+  border-color: var(--cb-accent);
+  box-shadow: 0 0 0 0.25rem rgba(var(--cb-accent-rgb), 0.35);
+}
+
+.form-control::placeholder {
+  color: var(--bs-secondary-color);
+  opacity: 1;
+}
+
+.card {
+  --bs-card-bg: var(--bs-tertiary-bg);
+  --bs-card-border-color: var(--bs-border-color);
+}
+
+.nav-link:hover {
+  background: var(--bs-tertiary-bg);
+}

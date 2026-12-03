@@ -1,8 +1,6 @@
-// =====================================================================
-// Icon.jsx – egyszerű vonalas ikonok SVG-ként (nem kell külső csomag).
-// Használat: <Icon name="home" />  vagy  <Icon name="heart" filled />
-// A "currentColor" miatt az ikon átveszi a szülő szövegszínét.
-// =====================================================================
+// Vonalas SVG ikonok. A "currentColor" miatt az ikon a szülő szövegszínét veszi fel.
+const DEFAULT_SIZE = 24;
+
 const PATHS = {
   home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
   search: (
@@ -14,8 +12,8 @@ const PATHS = {
   message: <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />,
   bell: (
     <>
-      <path d="M6 9a6 6 0 1 1 12 0c0 6 2 7.5 2 7.5H4S6 15 6 9z" />
-      <path d="M10 20a2 2 0 0 0 4 0" />
+      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
     </>
   ),
   user: (
@@ -33,9 +31,8 @@ const PATHS = {
     </>
   ),
 };
- 
-// size: méret pixelben; filled: kitöltött (pl. kedvelt szív)
-export default function Icon({ name, size = 24, filled = false }) {
+
+export default function Icon({ name, size = DEFAULT_SIZE, filled = false }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -46,7 +43,7 @@ export default function Icon({ name, size = 24, filled = false }) {
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
-      aria-hidden="true" // díszítő, a képernyőolvasó kihagyja (a gombnak van szövege)
+      aria-hidden="true"
     >
       {PATHS[name]}
     </svg>

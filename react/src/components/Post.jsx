@@ -1,57 +1,120 @@
-// =====================================================================
-// Post.jsx – egyetlen poszt kártyája a hírfolyamban.
-// Props: post – a poszt adatai (PostDTO felépítés, lásd mockData.js)
-// A kedvelés itt egyelőre csak helyben működik (nem megy a szerverre).
-// =====================================================================
+// Egy poszt kártyája. A kedvelés és a hozzászólások a szerverrel működnek.
 import { useState } from "react";
+import { api } from "../Api";
+import timeAgo from "../utils/timeAgo";
 import Avatar from "./Avatar";
+import CommentSection from "./CommentSection";
 import Icon from "./Icon";
- 
-// Az időpontot "3 órája" jellegű szöveggé alakítja.
-function timeAgo(iso) {
-  const seconds = Math.max(0, (Date.now() - new Date(iso)) / 1000);
-  if (seconds < 60) return "most";
-  const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes} perce`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours} órája`;
-  return `${Math.floor(hours / 24)} napja`;
-}
- 
-export default function Post({ post }) {
-  const [liked, setLiked] = useState(false); // kedvelte-e a felhasználó
-  const likes = post.likeCount + (liked ? 1 : 0); // a kedvelések száma a sajáttal együtt
- 
+
+const IMAGE_MAX_HEIGHT = "30rem";
+const ACTION_ICON_SIZE = 22;
+const TEXT_STYLE = { whiteSpace: "pre-wrap", overflowWrap: "anywhere" }; // sortörés marad, hosszú szó nem lóg ki
+
+function PostHeader({ post }) {
   return (
-    <article className="card post">
-      {/* Fejléc: profilkép, név, idő */}
-      <header className="post-head">
-        <Avatar username={post.username} id={post.userId} src={post.profilePic} />
-        <div>
-          <strong>{post.username}</strong>
-          <span className="post-time">{timeAgo(post.createdAt)}</span>
-        </div>
-      </header>
- 
-      {/* Szöveg és kép csak akkor jelenik meg, ha van */}
-      {post.content && <p className="post-text">{post.content}</p>}
-      {post.imageUrl && <img className="post-img" src={post.imageUrl} alt="" />}
- 
-      {/* Műveletek: kedvelés és hozzászólás (a számlálókkal) */}
-      <footer className="post-actions">
-        <button
-          className={`action ${liked ? "liked" : ""}`}
-          onClick={() => setLiked(!liked)}
-          aria-pressed={liked} // a képernyőolvasónak: be van-e kapcsolva
-        >
-          <Icon name="heart" size={22} filled={liked} />
-          <span>{likes}</span>
-        </button>
-        <button className="action">
-          <Icon name="message" size={22} />
-          <span>{post.commentCount}</span>
-        </button>
-      </footer>
+    <header className="d-flex align-items-center gap-3 mb-3">
+      <Avatar username={post.username} userId={post.userId} src={post.profilePic} />
+      <div>
+        <strong className="d-block fw-semibold">{post.username}</strong>
+        <span className="small text-body-secondary">{timeAgo(post.createdAt)}</span>
+      </div>
+    </header>
+  );
+}
+
+function LikeButton({ count, isLiked, disabled, onClick }) {
+  const tone = isLiked ? "text-danger" : "text-body-secondary";
+
+  return (
+    <button
+      className={`btn d-flex align-items-center gap-2 p-1 ${tone}`}
+      aria-pressed={isLiked}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      <Icon name="heart" size={ACTION_ICON_SIZE} filled={isLiked} />
+      <span>{count}</span>
+    </button>
+  );
+}
+
+function CommentButton({ count, isOpen, onClick }) {
+  const tone = isOpen ? "text-primary-emphasis" : "text-body-secondary";
+
+  return (
+    <button
+      className={`btn d-flex align-items-center gap-2 p-1 ${tone}`}
+      aria-expanded={isOpen}
+      onClick={onClick}
+    >
+      <Icon name="message" size={ACTION_ICON_SIZE} />
+      <span>{count}</span>
+    </button>
+  );
+}
+
+export default function Post({ post, currentUserId }) {
+  const [isLiked, setIsLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(post.likeCount);
+  const [isUpdatingLike, setIsUpdatingLike] = useState(false);
+  const [commentCount, setCommentCount] = useState(post.commentCount);
+  const [areCommentsOpen, setAreCommentsOpen] = useState(false);
+
+  // Azonnal módosítja a felületet, és csak hiba esetén áll vissza.
+  async function toggleLike() {
+    const nextIsLiked = !isLiked;
+    setIsUpdatingLike(true);
+    setIsLiked(nextIsLiked);
+    setLikeCount((count) => count + (nextIsLiked ? 1 : -1));
+
+    try {
+      await (nextIsLiked
+        ? api.likePost(post.id, currentUserId)
+        : api.unlikePost(post.id, currentUserId));
+    } catch {
+      setIsLiked(!nextIsLiked);
+      setLikeCount((count) => count + (nextIsLiked ? -1 : 1));
+    } finally {
+      setIsUpdatingLike(false);
+    }
+  }
+
+  return (
+    <article className="card rounded-4">
+      <div className="card-body">
+        <PostHeader post={post} />
+
+        {post.content && (
+          <p className="mb-3" style={TEXT_STYLE}>
+            {post.content}
+          </p>
+        )}
+        {post.imageUrl && (
+          <img
+            src={post.imageUrl}
+            alt=""
+            className="w-100 rounded-3 object-fit-cover mb-3"
+            style={{ maxHeight: IMAGE_MAX_HEIGHT }}
+          />
+        )}
+
+        <footer className="d-flex gap-3 pt-3 border-top">
+          <LikeButton count={likeCount} isLiked={isLiked} disabled={isUpdatingLike} onClick={toggleLike} />
+          <CommentButton
+            count={commentCount}
+            isOpen={areCommentsOpen}
+            onClick={() => setAreCommentsOpen(!areCommentsOpen)}
+          />
+        </footer>
+
+        {areCommentsOpen && (
+          <CommentSection
+            postId={post.id}
+            currentUserId={currentUserId}
+            onCommentAdded={() => setCommentCount((count) => count + 1)}
+          />
+        )}
+      </div>
     </article>
   );
 }
