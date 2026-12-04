@@ -11,10 +11,10 @@
             <Label Content="Username:" Margin="5"/>
             <TextBox x:Name="usernameBox" Margin="5" Text="admin"/>
             <Label Content="Password:" Margin="5"/>
-            <!--for test, adatbazisban admin123, csak az enyemen ..1-->
-            <PasswordBox x:Name="passwordBox" Margin="5" Password="admin1"/> 
+            <!--for test-->
+            <PasswordBox x:Name="passwordBox" Margin="5" Password="admin123"/> 
             <Button Content="Login" Margin="5" Click="LoginButton_Click"/>
-            <Button Content="onlytest" Margin="5" Click="OnlyTestButton_Click" Width="50"/>
+            <!--<Button Content="onlytest" Margin="5" Click="OnlyTestButton_Click" Width="50"/>-->
         </StackPanel>
     </Grid>
 </Window>

@@ -48,7 +48,7 @@ namespace ChatBuzz_admin_wpf
 
         private async Task Loadstatus() //done
         {
-            usersreadload();
+            await usersreadload();
             status.Content = await fulluserslistload();
         }
 
@@ -56,7 +56,7 @@ namespace ChatBuzz_admin_wpf
         {
             try
             {
-                string url = "api/Users/Getall";
+                string url = "api/Users/GetAll";
 
                 var res = await ApiClient.Http.GetAsync(url);
                 string body = await res.Content.ReadAsStringAsync();
@@ -163,7 +163,7 @@ namespace ChatBuzz_admin_wpf
                 usersdatagridselecteditem = user;
                 if (user != null)
                 {
-                    if (user.is_banned)
+                    if (user.isBanned)
                     {
                         unbanuserbutton.IsEnabled = true;
                         unbanuserbutton.Foreground = Brushes.Green;

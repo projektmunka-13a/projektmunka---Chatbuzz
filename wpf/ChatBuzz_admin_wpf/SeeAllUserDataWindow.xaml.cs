@@ -24,16 +24,26 @@ namespace ChatBuzz_admin_wpf
 
             try
             {
+                string url = shownuser.ProfilePic;
+
+                // GitHub blob link -> raw link
+                if (url.StartsWith("https://github.com/") && url.Contains("/blob/"))
+                {
+                    url = url.Replace("https://github.com/", "https://raw.githubusercontent.com/")
+                             .Replace("/blob/", "/");
+                }
+
                 var bitmap = new BitmapImage();
                 bitmap.BeginInit();
-                bitmap.UriSource = new Uri(shownuser.ProfilePic, UriKind.Absolute);
+                bitmap.UriSource = new Uri(url, UriKind.Absolute);
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
                 bitmap.EndInit();
                 userImage.Source = bitmap;
                 profilepicstatusLabel.Content = "";
             }
             catch (Exception)
             {
-                profilepicstatusLabel.Content = "Profile picture not found";
+                profilepicstatusLabel.Content = "A profilkép nem tölthető be";
             }
 
             emailLabel.Content = "Email: " + shownuser.Email;

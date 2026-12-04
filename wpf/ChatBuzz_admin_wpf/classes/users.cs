@@ -13,21 +13,21 @@ namespace ChatBuzz_admin_wpf
             this.id = id;
             this.username = username;
             this.email = email;
-            this.profile_pic = profile_pic;
+            this.profilePic = profile_pic;
             this.bio = bio;
-            this.is_admin = is_admin;
-            this.is_banned = is_banned;
-            this.created_at = created_at;
+            this.isAdmin = is_admin;
+            this.isBanned = is_banned;
+            this.createdAt = created_at;
         }
 
         public int id { get; set; }
         public string username { get; set; }
         public string email { get; set; }
-        public string profile_pic { get; set; }
-        public string bio { get; set; } = string.Empty;
-        public bool is_admin { get; set; }
-        public bool is_banned { get; set; }
-        public DateTime created_at { get; set; }
+        public string profilePic { get; set; }
+        public string bio { get; set; }
+        public bool isAdmin { get; set; }
+        public bool isBanned { get; set; }
+        public DateTime createdAt { get; set; }
 
 
 
