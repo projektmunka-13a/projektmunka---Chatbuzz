@@ -1,0 +1,6 @@
+# Visual Studio mappa
+.vs/
+
+# Build kimenetek
+bin/
+obj/
