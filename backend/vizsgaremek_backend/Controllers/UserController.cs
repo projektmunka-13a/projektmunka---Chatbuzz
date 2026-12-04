@@ -128,6 +128,11 @@ namespace vizsgaremek_backend.Controllers
                     return NotFound("Hiányzó felhasználó");
                 }
 
+                if (user.IsAdmin)
+                {
+                    return BadRequest("Admint nem lehet kitiltani");
+                }
+
                 user.IsBanned = true;
                 await _context.SaveChangesAsync();
                 return Ok("Felhasználó kitiltva");
