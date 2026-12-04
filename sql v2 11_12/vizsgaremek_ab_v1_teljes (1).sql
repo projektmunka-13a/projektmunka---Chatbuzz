@@ -123,13 +123,13 @@ CREATE TABLE `messages` (
 -- users
 -- ---------------------------------------------------------
 INSERT INTO `users` (`id`, `username`, `email`, `password_hash`, `profile_pic`, `bio`, `is_admin`, `is_banned`, `created_at`) VALUES
-(1, 'kovacs_anna',  'anna.kovacs@example.com',  '$2a$13$FE7N31MjtEkYIzJYa7GKJ.qH62OZO3qq7WcdHhVaLTj647n9or8Mm', 'default_avatar.png', 'Kávé, kód és túrák.',                   0, 0, '2026-09-01 08:15:00'), 
-(2, 'nagy_peter',   'peter.nagy@example.com',   '$2b$12$tk9AdOF68ponrvDzCVsW8e3l9/6aNsbKmV2SSEqtCJd5FfbrvzkL2', 'peter.jpg',          'Bükk-rajongó, hétvégén mindig úton.',  0, 0, '2026-09-02 10:30:00'),
-(3, 'szabo_bence',  'bence.szabo@example.com',  '$2b$12$tk9AdOF68ponrvDzCVsW8e3l9/6aNsbKmV2SSEqtCJd5FfbrvzkL2', 'bence.jpg',          'Gamer és gépépítő.',                   0, 0, '2026-09-03 14:05:00'),
-(4, 'toth_eszter',  'eszter.toth@example.com',  '$2b$12$tk9AdOF68ponrvDzCVsW8e3l9/6aNsbKmV2SSEqtCJd5FfbrvzkL2', 'eszter.png',         NULL,                                   0, 0, '2026-09-05 09:45:00'),
-(5, 'horvath_mate', 'mate.horvath@example.com', '$2b$12$tk9AdOF68ponrvDzCVsW8e3l9/6aNsbKmV2SSEqtCJd5FfbrvzkL2', 'default_avatar.png', NULL,                                   0, 0, '2026-09-07 17:20:00'),
-(6, 'varga_dora',   'dora.varga@example.com',   '$2b$12$tk9AdOF68ponrvDzCVsW8e3l9/6aNsbKmV2SSEqtCJd5FfbrvzkL2', 'dora.jpg',           NULL,                                   0, 0, '2026-09-10 12:00:00'),
-(7, 'admin',        'admin@example.com',        '$2a$13$aW9qr4okslFt7ScBCF7Uf.aIiLBWQyyZ5BmByIBxucizgAvwMglWO', 'default_avatar.png', 'Az oldal adminisztrátora.',           1, 0, '2026-08-30 09:00:00');
+(1, 'kovacs_anna',  'anna.kovacs@example.com',  '$2a$13$FE7N31MjtEkYIzJYa7GKJ.qH62OZO3qq7WcdHhVaLTj647n9or8Mm', 'https://github.com/projektmunka-13a/projektmunka---Chatbuzz/blob/329bf6f6570107439139e07408710a94ad3041a2/notdefaultpfp.png', 'Kávé, kód és túrák.',                   0, 0, '2026-09-01 08:15:00'), 
+(2, 'nagy_peter',   'peter.nagy@example.com',   '$2b$12$tk9AdOF68ponrvDzCVsW8e3l9/6aNsbKmV2SSEqtCJd5FfbrvzkL2', 'https://github.com/projektmunka-13a/projektmunka---Chatbuzz/blob/329bf6f6570107439139e07408710a94ad3041a2/notdefaultpfp.png',          'Bükk-rajongó, hétvégén mindig úton.',  0, 0, '2026-09-02 10:30:00'),
+(3, 'szabo_bence',  'bence.szabo@example.com',  '$2b$12$tk9AdOF68ponrvDzCVsW8e3l9/6aNsbKmV2SSEqtCJd5FfbrvzkL2', 'https://github.com/projektmunka-13a/projektmunka---Chatbuzz/blob/329bf6f6570107439139e07408710a94ad3041a2/Defaultpfp.png',          'Gamer és gépépítő.',                   0, 0, '2026-09-03 14:05:00'),
+(4, 'toth_eszter',  'eszter.toth@example.com',  '$2b$12$tk9AdOF68ponrvDzCVsW8e3l9/6aNsbKmV2SSEqtCJd5FfbrvzkL2', 'https://github.com/projektmunka-13a/projektmunka---Chatbuzz/blob/329bf6f6570107439139e07408710a94ad3041a2/notdefaultpfp.png',         NULL,                                   0, 0, '2026-09-05 09:45:00'),
+(5, 'horvath_mate', 'mate.horvath@example.com', '$2b$12$tk9AdOF68ponrvDzCVsW8e3l9/6aNsbKmV2SSEqtCJd5FfbrvzkL2', 'https://github.com/projektmunka-13a/projektmunka---Chatbuzz/blob/329bf6f6570107439139e07408710a94ad3041a2/Defaultpfp.png', NULL,                                   0, 0, '2026-09-07 17:20:00'),
+(6, 'varga_dora',   'dora.varga@example.com',   '$2b$12$tk9AdOF68ponrvDzCVsW8e3l9/6aNsbKmV2SSEqtCJd5FfbrvzkL2', 'https://github.com/projektmunka-13a/projektmunka---Chatbuzz/blob/329bf6f6570107439139e07408710a94ad3041a2/Defaultpfp.png',           NULL,                                   0, 0, '2026-09-10 12:00:00'),
+(7, 'admin',        'admin@example.com',        '$2a$13$aW9qr4okslFt7ScBCF7Uf.aIiLBWQyyZ5BmByIBxucizgAvwMglWO', 'https://github.com/projektmunka-13a/projektmunka---Chatbuzz/blob/329bf6f6570107439139e07408710a94ad3041a2/Defaultpfp.png', 'Az oldal adminisztrátora.',           1, 0, '2026-08-30 09:00:00');
 
 -- Ha ki akarod próbálni a tiltást a WPF-ben, vedd ki a kommentet:
 -- UPDATE `users` SET `is_banned` = 1 WHERE `id` = 5;
