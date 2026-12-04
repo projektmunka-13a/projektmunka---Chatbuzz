@@ -43,14 +43,15 @@ namespace ChatBuzz_admin_wpf
         public MainWindow()
         {
             InitializeComponent();
-            Loadstatus();
+            _ = Loadstatus();
         }
 
-        private async void Loadstatus() //done
+        private async Task Loadstatus() //done
         {
             usersreadload();
             status.Content = await fulluserslistload();
         }
+
         private async Task<string> fulluserslistload() //done
         {
             try
@@ -65,6 +66,7 @@ namespace ChatBuzz_admin_wpf
                     return "Hiba";
                 }
                 var fullus = JsonConvert.DeserializeObject<List<users>>(body);
+                fulluserslist = fullus;          
                 return "Sikeres";
             }
             catch (HttpRequestException)
@@ -77,7 +79,7 @@ namespace ChatBuzz_admin_wpf
             }
         }
 
-        private  async void usersreadload()  //done
+        private  async Task usersreadload()  //done
         {
             try
             {
@@ -93,7 +95,8 @@ namespace ChatBuzz_admin_wpf
                 }
 
                 var usersList = JsonConvert.DeserializeObject<List<usersTodatagrid>>(body);
-                usersdatagrid.ItemsSource = usersList;
+                datagriduserslist = usersList;
+                usersdatagrid.ItemsSource = datagriduserslist;
             }
             catch (HttpRequestException)
             {
@@ -107,12 +110,14 @@ namespace ChatBuzz_admin_wpf
 
         private async void seeUserdatabuttonclick(object sender, RoutedEventArgs e) //done
         {
+            //Innentol nem feltetlen kell
             if (!(usersdatagrid.SelectedItem is usersTodatagrid selected))
             {
                 MessageBox.Show("Please select a user from the list to view their data.",
                     "No User Selected", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
+            //idaig
 
             if (Application.Current.Windows.OfType<SeeAllUserDataWindow>().Any())
             {
@@ -144,7 +149,7 @@ namespace ChatBuzz_admin_wpf
             }
         }
 
-        private void usersdatagrid_SelectionChanged(object sender, SelectionChangedEventArgs e) //done
+        private void usersdatagrid_SelectionChanged(object sender, SelectionChangedEventArgs e) //in progress
         {
             if(usersdatagrid.SelectedItem is usersTodatagrid selectedUser)
             {
@@ -186,7 +191,7 @@ namespace ChatBuzz_admin_wpf
             }
         }
 
-        private async void banuserbuttonclick(object sender, RoutedEventArgs e) // in progress ??
+        private async void banuserbuttonclick(object sender, RoutedEventArgs e) // done
         {
             if(usersdatagrid.SelectedItem is usersTodatagrid selectedu)
             {
@@ -208,7 +213,7 @@ namespace ChatBuzz_admin_wpf
                                 MessageBoxButton.OK, MessageBoxImage.Information);
 
                             // Adatok frissítése
-                            usersreadload();
+                            await Loadstatus();
                         }
                         else
                         {
@@ -227,20 +232,44 @@ namespace ChatBuzz_admin_wpf
             }
          }
 
-        private void unbanuserbuttonclick(object sender, RoutedEventArgs e) // in progress
+        private async void unbanuserbuttonclick(object sender, RoutedEventArgs e) // done
         {
-            var selectedindex = usersdatagrid.SelectedIndex;
-            MessageBoxResult result = MessageBox.Show("Are you sure you want to UNBAN this user?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (result == MessageBoxResult.Yes)
+            if (usersdatagrid.SelectedItem is usersTodatagrid selectedu)
             {
-                conn.Open();
-                var command = new MySqlCommand("UPDATE users SET is_banned = 0 WHERE id = @id", conn);
-                command.Parameters.AddWithValue("@id", usersdatagridselecteditem.id);
-                command.ExecuteNonQuery();
-                conn.Close();
-                usersreadload();
-                usersdatagrid.Items.Refresh();
-                usersdatagrid.SelectedIndex = selectedindex;
+                MessageBoxResult result = MessageBox.Show("Are you sure you want to UNBAN this user?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (result == MessageBoxResult.Yes)
+                {
+                    try
+                    {   
+                        var res = await ApiClient.Http.PutAsync(
+                            $"api/Users/Unban/{selectedu.Id}",
+                            null
+                        );
+
+                        string body = await res.Content.ReadAsStringAsync();
+
+                        if (res.IsSuccessStatusCode)
+                        {
+                            MessageBox.Show(body, "Success",
+                                MessageBoxButton.OK, MessageBoxImage.Information);
+
+                            // Adatok frissítése
+                            await Loadstatus();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Error: " + body);
+                        }
+                    }
+                    catch (HttpRequestException)
+                    {
+                        MessageBox.Show("API nem elérhető!");
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message);
+                    }
+                }
             }
         }
 
