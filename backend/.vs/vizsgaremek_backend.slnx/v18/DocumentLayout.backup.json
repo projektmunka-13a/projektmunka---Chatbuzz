@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|c:\\users\\jakab\\source\\repos\\projektmunka---chatbuzz\\backend\\vizsgaremek_backend\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|c:\\users\\jakab\\source\\repos\\projektmunka---chatbuzz\\backend\\vizsgaremek_backend\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -57,10 +61,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|c:\\users\\jakab\\source\\repos\\projektmunka---chatbuzz\\backend\\vizsgaremek_backend\\dtos\\postdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\dtos\\postdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|c:\\users\\jakab\\source\\repos\\projektmunka---chatbuzz\\backend\\vizsgaremek_backend\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FBA85DBF-6424-F394-E0F6-24D24F826850}|vizsgaremek_backend\\vizsgaremek_backend.csproj|solutionrelative:vizsgaremek_backend\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -70,11 +70,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 14,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "MessagesController.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\Controllers\\MessagesController.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\MessagesController.cs",
@@ -87,7 +87,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "ConversationDTO.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\DTOs\\ConversationDTO.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\ConversationDTO.cs",
@@ -100,7 +100,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "MessageInputDTO.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\DTOs\\MessageInputDTO.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\MessageInputDTO.cs",
@@ -113,7 +113,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "MessageDTO.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\DTOs\\MessageDTO.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\MessageDTO.cs",
@@ -126,7 +126,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "FriendshipsController.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\Controllers\\FriendshipsController.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\FriendshipsController.cs",
@@ -139,7 +139,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "AuthController.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\AuthController.cs",
@@ -153,7 +153,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "NotificationsController.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\Controllers\\NotificationsController.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\NotificationsController.cs",
@@ -166,7 +166,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "FriendshipStatusDTO.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\DTOs\\FriendshipStatusDTO.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\FriendshipStatusDTO.cs",
@@ -179,7 +179,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "NotificationDTO.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\DTOs\\NotificationDTO.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\NotificationDTO.cs",
@@ -192,7 +192,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "FriendshipInputDTO.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\DTOs\\FriendshipInputDTO.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\FriendshipInputDTO.cs",
@@ -205,7 +205,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "AdminController.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\Controllers\\AdminController.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\AdminController.cs",
@@ -218,7 +218,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "FriendDTO.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\DTOs\\FriendDTO.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\FriendDTO.cs",
@@ -231,7 +231,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "PostsController.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\Controllers\\PostsController.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\PostsController.cs",
@@ -244,7 +244,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "PostDTO.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\DTOs\\PostDTO.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\DTOs\\PostDTO.cs",
@@ -257,15 +257,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 0,
               "Title": "UserController.cs",
               "DocumentMoniker": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\Controllers\\UserController.cs",
               "RelativeDocumentMoniker": "vizsgaremek_backend\\Controllers\\UserController.cs",
               "ToolTip": "C:\\Users\\jakab\\source\\repos\\projektmunka---Chatbuzz\\backend\\vizsgaremek_backend\\Controllers\\UserController.cs",
               "RelativeToolTip": "vizsgaremek_backend\\Controllers\\UserController.cs",
-              "ViewState": "AgIAACsAAAAAAAAAAAAowEMAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAcwEMAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-03T13:26:48.724Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             }
           ]

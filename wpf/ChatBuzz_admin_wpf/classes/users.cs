@@ -8,7 +8,7 @@ namespace ChatBuzz_admin_wpf
 {
     public class users
     {
-        public users(int id, string username, string email, string profile_pic, string bio, bool is_admin, bool is_banned, DateTime created_at)
+         public users(int id, string username, string email, string profile_pic, string bio, bool is_admin, bool is_banned, DateTime created_at)
         {
             this.id = id;
             this.username = username;

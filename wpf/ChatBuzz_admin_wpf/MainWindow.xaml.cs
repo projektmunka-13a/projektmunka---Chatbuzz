@@ -149,7 +149,7 @@ namespace ChatBuzz_admin_wpf
             }
         }
 
-        private void usersdatagrid_SelectionChanged(object sender, SelectionChangedEventArgs e) //in progress
+        private void usersdatagrid_SelectionChanged(object sender, SelectionChangedEventArgs e) //done
         {
             if(usersdatagrid.SelectedItem is usersTodatagrid selectedUser)
             {
@@ -273,152 +273,149 @@ namespace ChatBuzz_admin_wpf
             }
         }
 
-        private void deleteuserbuttonclick(object sender, RoutedEventArgs e)// in progress
+        private async void deleteuserbuttonclick(object sender, RoutedEventArgs e)// done
         {
-            MessageBoxResult result = MessageBox.Show("Are you sure you want to DELETE this user?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (result == MessageBoxResult.Yes)
+            if (usersdatagrid.SelectedItem is usersTodatagrid selectedu)
             {
-                conn.Open();
-                var command = new MySqlCommand("DELETE from users WHERE id = @id", conn);
-                command.Parameters.AddWithValue("@id", usersdatagridselecteditem.id);
-                command.ExecuteNonQuery();
-                conn.Close();
-                usersreadload();
-                usersdatagrid.Items.Refresh();
-            }
-        }
-
-        private void showusersactivitybuttonclick(object sender, RoutedEventArgs e)// in progress
-        {
-        
-            if (usersdatagridselecteditem == null)
-            {
-                MessageBox.Show("Please select a user first.");
-                return;
-            }
-
-            try
-            {
-                var userPosts = LoadPosts().Where(p => p.user_id == usersdatagridselecteditem.id).ToList();
-                postsdatagrid.ItemsSource = userPosts;   // List<posts>
-
-                var userComments = LoadComments(usersdatagridselecteditem.id);
-                commentsdatagrid.ItemsSource = userComments;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-        
-
-
-        public List<posts> LoadPosts()// in progress
-        {
-            var result = new List<posts>();
-            var byId = new Dictionary<int, posts>();
-
-            using (var conn = new MySqlConnection("server=localhost; database=vizsgaremek_ab_v1; uid=root; password=''; charset=utf8"))
-            {
-                conn.Open();
-
-                // 1) posztok + szerző neve
-                using (var cmd = new MySqlCommand(
-                    @"SELECT p.id, p.user_id, p.content, p.image_url, p.created_at, u.username
-              FROM posts p JOIN users u ON u.id = p.user_id
-              ORDER BY p.created_at DESC", conn))
-                using (var r = cmd.ExecuteReader())
+                MessageBoxResult result = MessageBox.Show("Are you sure you want to DELETE this user?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (result == MessageBoxResult.Yes)
                 {
-                    while (r.Read())
+                    try
                     {
-                        var p = new posts
+                        var res = await ApiClient.Http.DeleteAsync(
+                            $"api/Users/Delete/{selectedu.Id}"
+                        );
+
+                        string body = await res.Content.ReadAsStringAsync();
+
+                        if (res.IsSuccessStatusCode)
                         {
-                            id = r.GetInt32("id"),
-                            user_id = r.GetInt32("user_id"),
-                            username = r["username"].ToString(),
-                            content = r["content"].ToString(),
-                            image_url = r["image_url"].ToString(),   // NULL-biztos
-                            created_at = r.GetDateTime("created_at")
-                        };
-                        result.Add(p);
-                        byId[p.id] = p;
-                    }
-                }
+                            MessageBox.Show(body, "Success",
+                                MessageBoxButton.OK, MessageBoxImage.Information);
 
-                // 2) kommentek + szerző neve
-                using (var cmd = new MySqlCommand(@"SELECT c.id, c.post_id, c.user_id, c.content, c.created_at, u.username FROM comments c JOIN users u ON u.id = c.user_id ORDER BY c.created_at", conn))
-                using (var r = cmd.ExecuteReader())
-                {
-                    while (r.Read())
-                    {
-                        int postId = r.GetInt32("post_id");
-                        if (!byId.ContainsKey(postId)) continue;
-
-                        byId[postId].comments_list.Add(new comments
+                            // Adatok frissítése
+                            await Loadstatus();
+                        }
+                        else
                         {
-                            id = r.GetInt32("id"),
-                            post_id = postId,
-                            user_id = r.GetInt32("user_id"),
-                            username = r["username"].ToString(),
-                            content = r["content"].ToString(),
-                            created_at = r.GetDateTime("created_at")
-                        });
-                    }
-                }
-
-                // 3) lájkok + lájkoló neve
-                using (var cmd = new MySqlCommand(@"SELECT l.id, l.post_id, l.user_id, l.created_at, u.username FROM post_likes l JOIN users u ON u.id = l.user_id", conn))
-                using (var r = cmd.ExecuteReader())
-                {
-                    while (r.Read())
-                    {
-                        int postId = r.GetInt32("post_id");
-                        if (!byId.ContainsKey(postId)) continue;
-
-                        byId[postId].likes_list.Add(new post_likes
-                        {
-                            id = r.GetInt32("id"),
-                            post_id = postId,
-                            user_id = r.GetInt32("user_id"),
-                            username = r["username"].ToString(),
-                            created_at = r.GetDateTime("created_at")
-                        });
-                    }
-                }
-            }
-
-            return result;
-        }
-
-        public List<comments> LoadComments(int userId) // in progress
-        {
-            var personscomments = new List<comments>();
-
-            using (var conn = new MySqlConnection("server=localhost; database=vizsgaremek_ab_v1; uid=root; password=''; charset=utf8"))
-            {
-                conn.Open();
-                using (var cmd = new MySqlCommand(
-     @"SELECT comments.id, comments.post_id, comments.user_id, comments.content, comments.created_at, users.username FROM comments JOIN users ON users.id = comments.user_id WHERE comments.user_id = @uid ORDER BY comments.created_at DESC", conn))
-                {
-                    cmd.Parameters.AddWithValue("@uid", userId);
-                    using (var r = cmd.ExecuteReader())
-                    {
-                        while (r.Read())
-                        {
-                            personscomments.Add(new comments
-                            {
-                                id = r.GetInt32("id"),
-                                post_id = r.GetInt32("post_id"),
-                                user_id = r.GetInt32("user_id"),
-                                username = r["username"].ToString(),
-                                content = r["content"].ToString(),
-                                created_at = r.GetDateTime("created_at")
-                            });
+                            MessageBox.Show("Error: " + body);
                         }
                     }
+                    catch (HttpRequestException)
+                    {
+                        MessageBox.Show("API nem elérhető!");
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message);
+                    }
                 }
             }
-            return personscomments;
         }
+
+
+
+       
+        private async void showusersactivitybuttonclick(object sender, RoutedEventArgs e)// done
+        {
+            if (usersdatagrid.SelectedItem is usersTodatagrid selectedUser)
+            {
+                await LoadPosts(selectedUser.Id);
+                await LoadComments(selectedUser.Id);
+                await LoadFriends(selectedUser.Id);
+            }
+        }
+        // Show user activity button click event handler
+        #region 
+
+
+        public async Task LoadPosts(int selecteduid)// done
+        {
+            try
+            {
+                string url = $"api/Posts/GetByUser/{selecteduid}";
+
+                var res = await ApiClient.Http.GetAsync(url);
+                string body = await res.Content.ReadAsStringAsync();
+
+                if (!res.IsSuccessStatusCode)
+                {
+                    return;
+                }
+                var posts = JsonConvert.DeserializeObject<List<GetByUserIdPosts>>(body);
+                postsdatagrid.ItemsSource = posts;
+                return;
+            }
+            catch (HttpRequestException)
+            {
+                MessageBox.Show("Az API nem elérhető. Fut a webszerver?");
+                return;
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Ismeretlen hiba történt.");
+                return;
+            }
+        }
+
+
+
+        public async Task LoadComments(int selecteduid) // done
+        {
+            try
+            {
+                string url = $"api/Comments/GetByUser/{selecteduid}";
+
+                var res = await ApiClient.Http.GetAsync(url);
+                string body = await res.Content.ReadAsStringAsync();
+
+                if (!res.IsSuccessStatusCode)
+                {
+                    return;
+                }
+                var comments = JsonConvert.DeserializeObject<List<CommentsByUserId>>(body);
+                commentsdatagrid.ItemsSource = comments;
+                return;
+            }
+            catch (HttpRequestException)
+            {
+                MessageBox.Show("Az API nem elérhető. Fut a webszerver?");
+                return;
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Ismeretlen hiba történt.");
+                return;
+            }
+        }
+        public async Task LoadFriends(int selecteduid) // done
+        {
+            try
+            {
+                string url = $"api/Friendships/GetFriends/{selecteduid}";
+
+                var res = await ApiClient.Http.GetAsync(url);
+                string body = await res.Content.ReadAsStringAsync();
+
+                if (!res.IsSuccessStatusCode)
+                {
+                    return;
+                }
+                var friends = JsonConvert.DeserializeObject<List<FriendsById>>(body);
+                friendsdatagrid.ItemsSource = friends;
+                return;
+            }
+            catch (HttpRequestException)
+            {
+                MessageBox.Show("Az API nem elérhető. Fut a webszerver?");
+                return;
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Ismeretlen hiba történt.");
+                return;
+            }
+        }
+        #endregion
     }
 }

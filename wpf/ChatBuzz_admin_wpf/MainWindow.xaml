@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ChatBuzz_admin_wpf"
         mc:Ignorable="d"
-        Title="Admin Panel - ChatBuzz" Height="900" Width="1200">
+        Title="Admin Panel - ChatBuzz" Height="900" Width="1200" MaxWidth="1400">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1*"/>
@@ -51,7 +51,14 @@
                 </Grid.RowDefinitions>
                 <StackPanel Grid.Row="0">
                     <Label Content="Friends" Margin="0,20,0,0" HorizontalAlignment="Center"/>
-                    <DataGrid x:Name="friendsdatagrid" MaxHeight="250" MinHeight="250" IsReadOnly="True"/>
+                    <DataGrid x:Name="friendsdatagrid" MaxHeight="250" MinHeight="250" IsReadOnly="True" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Friendship Id" Binding="{Binding FriendshipId}" />
+                            <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="*" />
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*" />
+                            <DataGridTextColumn Header="Created at" Binding="{Binding CreatedAt, StringFormat={}{0:yyyy.MM.dd HH:mm}}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
                     <WrapPanel HorizontalAlignment="Center">
                         <Button Width="150" Margin="10" FontSize="20"  Content="See friend"/>
                         <Button Width="150" Margin="10" FontSize="12" Background="Red" FontWeight="Bold" Content="Delete friendship"/>
@@ -62,10 +69,10 @@
                     <!--<DataGrid x:Name="postsdatagrid" MaxHeight="250" MinHeight="250" Margin="15" IsReadOnly="True"/>-->
                     <DataGrid x:Name="postsdatagrid" MaxHeight="250" MinHeight="250" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Username" Binding="{Binding username}" />
-                            <DataGridTextColumn Header="Content" Binding="{Binding content}" Width="*" />
+                            <DataGridTextColumn Header="Username" Binding="{Binding Username}" />
+                            <DataGridTextColumn Header="Content" Binding="{Binding Content}" Width="*" />
                             <DataGridTextColumn Header="Created at"
-                            Binding="{Binding created_at, StringFormat={}{0:yyyy.MM.dd HH:mm}}" />
+                            Binding="{Binding CreatedAt, StringFormat={}{0:yyyy.MM.dd HH:mm}}" />
                         </DataGrid.Columns>
                     </DataGrid> 
                     <WrapPanel HorizontalAlignment="Center">
@@ -79,10 +86,10 @@
             <Label Content="Comments" Margin="0,20,0,0" HorizontalAlignment="Center"/>
             <DataGrid x:Name="commentsdatagrid" AutoGenerateColumns="False" MaxHeight="600" MinHeight="600" Margin="15" IsReadOnly="True" SelectionMode="Single">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Post_id" Binding="{Binding post_id}"/>
-                    <DataGridTextColumn Header="Username" Binding="{Binding username}"/>
-                    <DataGridTextColumn Header="Content" Binding="{Binding content}"/>
-                    <DataGridTextColumn Header="Created_at" Binding="{Binding created_at}"/>
+                    <DataGridTextColumn Header="Post_id" Binding="{Binding PostId}"/>
+                    <DataGridTextColumn Header="Username" Binding="{Binding Username}"/>
+                    <DataGridTextColumn Header="Content" Binding="{Binding Content}"/>
+                    <DataGridTextColumn Header="Created_at" Binding="{Binding CreatedAt}"/>
                 </DataGrid.Columns>
             </DataGrid>
             <WrapPanel HorizontalAlignment="Center">

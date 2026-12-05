@@ -112,6 +112,9 @@
     <Compile Include="classes\posts.cs" />
     <Compile Include="classes\post_likes.cs" />
     <Compile Include="classes\users.cs" />
+    <Compile Include="DTOs\CommentsByUserId.cs" />
+    <Compile Include="DTOs\FriendsById.cs" />
+    <Compile Include="DTOs\GetByUserIdPosts.cs" />
     <Compile Include="DTOs\UserDTO.cs" />
     <Compile Include="LoginWindow.xaml.cs">
       <DependentUpon>LoginWindow.xaml</DependentUpon>
